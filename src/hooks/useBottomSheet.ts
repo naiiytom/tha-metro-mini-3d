@@ -32,7 +32,8 @@ export function getDetentY(
     case "full":
       return 0;
     case "half":
-      return Math.max(0, sheetH - frameH * halfRatio);
+      // Keep room for the tab bar and playback controls on short screens.
+      return Math.max(0, sheetH - Math.max(340, frameH * halfRatio));
     case "peek":
       return Math.max(0, sheetH - peekHeight);
   }
@@ -77,7 +78,7 @@ export function calcTargetDetent(
 
 /**
  * useBottomSheet: Zero-dependency gesture engine for multi-detent mobile sheets.
- * Runs on standard Pointer Events and direct CSS transforms without bundle overhead.
+ * Runs on standard Pointer Events for the mobile navigation panel.
  */
 export function useBottomSheet(options: BottomSheetOptions = {}): BottomSheetReturn {
   const {
@@ -119,11 +120,6 @@ export function useBottomSheet(options: BottomSheetOptions = {}): BottomSheetRet
       const frameH = typeof window !== "undefined" ? window.innerHeight : 800;
       const targetY = getDetentY(nextDetent, frameH, { peekHeight, halfRatio, fullRatio });
 
-      const sheet = sheetRef.current;
-      if (sheet) {
-        sheet.style.transition = "transform 0.35s cubic-bezier(0.16, 1, 0.3, 1)";
-        sheet.style.transform = `translateY(${targetY}px)`;
-      }
       setTranslateY(targetY);
       setDetentState(nextDetent);
       onDetentChange?.(nextDetent);
@@ -159,7 +155,6 @@ export function useBottomSheet(options: BottomSheetOptions = {}): BottomSheetRet
           velocity: 0,
         };
 
-        sheetEl.style.transition = "none";
         sheetEl.setPointerCapture(e.pointerId);
       };
 
@@ -183,7 +178,6 @@ export function useBottomSheet(options: BottomSheetOptions = {}): BottomSheetRet
 
         const nextY = applyRubberBand(initialTranslateY + deltaY, minY, maxY);
         currentYRef.current = nextY;
-        sheetEl.style.transform = `translateY(${nextY}px)`;
         setTranslateY(nextY);
       };
 
@@ -224,13 +218,11 @@ export function useBottomSheet(options: BottomSheetOptions = {}): BottomSheetRet
       const frameH = window.innerHeight;
       const targetY = getDetentY(detent, frameH, { peekHeight, halfRatio, fullRatio });
       setTranslateY(targetY);
-      if (sheetRef.current && !isDragging) {
-        sheetRef.current.style.transform = `translateY(${targetY}px)`;
-      }
+
     };
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
-  }, [detent, halfRatio, fullRatio, isDragging, peekHeight]);
+  }, [detent, halfRatio, fullRatio, peekHeight]);
 
   return {
     detent,

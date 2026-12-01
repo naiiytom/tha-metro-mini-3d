@@ -27,6 +27,7 @@ export const en = {
   // Lines Tab & Line Selector
   "lines.networkStats": "{total} lines ({simulated} simulated)",
   "lines.stationStats": "{count} stations",
+  "lines.oneLine": "1 line",
   "lines.lineCount": "{count} lines",
   "lines.preRevenueSection": "Pre-Revenue / Future",
   "lines.inspectHint": "Click a train or station to inspect it.",
@@ -40,6 +41,8 @@ export const en = {
   "lines.badgeTrackOnly": "track only",
 
   // Stations Tab & Search
+  "view.mapSettings": "Map settings",
+  "stations.useLocation": "Use my location",
   "stations.findStation": "Find a station",
   "stations.searchPlaceholder": "Search or browse stations…",
   "stations.nearestStation": "Nearest Station",
@@ -164,7 +167,7 @@ export const en = {
   "follow.recenter": "Recenter",
   "follow.recenterTitle": "Center camera on train",
   "follow.recenterAria": "Center camera",
-  "follow.unfollow": "✕ Unfollow",
+  "follow.unfollow": "Unfollow",
   "follow.unfollowAria": "Unfollow train",
   "tooltip.trainFallback": "Train {runIdx}",
   "tooltip.tripEnded": "Trip ended",

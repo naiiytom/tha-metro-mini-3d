@@ -189,10 +189,7 @@ export function ViewControls() {
           title={t("viewControls.flyover")}
           className="hidden w-full items-center justify-between rounded-md px-3 py-2.5 text-left text-sm text-ink-subtle transition-colors hover:bg-surface-sunken hover:text-ink md:flex md:px-1.5 md:py-1 md:text-xs"
         >
-          <span className="flex items-center gap-1.5">
-            <span aria-hidden="true" className="text-sm leading-none">⌨</span>
-            <span>{t("viewControls.flyover")}</span>
-          </span>
+          <span>{t("viewControls.flyover")}</span>
           <span className="rounded bg-surface-sunken px-1 font-mono text-[10px] text-ink-muted">
             WASD
           </span>
@@ -207,9 +204,8 @@ export function ViewControls() {
             className="panel-glass pointer-events-auto fixed left-4 top-4 z-40 w-72 rounded-xl border border-edge p-3 shadow-xl shadow-ink/10 backdrop-blur-md md:left-[24rem] md:top-auto md:bottom-12"
           >
             <div className="flex items-center justify-between border-b border-edge pb-1.5">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-ink">
-                <span aria-hidden="true">⌨</span>
-                <span>{t("flyoverHud.title")}</span>
+              <div className="text-xs font-semibold text-ink">
+                {t("flyoverHud.title")}
               </div>
               <button
                 type="button"

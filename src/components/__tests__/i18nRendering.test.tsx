@@ -150,7 +150,7 @@ describe("Seam B: i18n component rendering (Thai & English)", () => {
       primaryLang: "th",
       routes: [makeLine({ name: "Sukhumvit Line", nameTh: "สายสุขุมวิท" })],
     });
-    render(<LinesTab />);
+    render(<LinesTab isMobile={false} />);
 
     // Thai line name rendered
     expect(screen.getByText("สายสุขุมวิท")).toBeTruthy();
