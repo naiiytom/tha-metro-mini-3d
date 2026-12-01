@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { activeSimClient } from "../sim/SimClient";
 import { useAppStore, type Warp } from "../stores/useAppStore";
+import { TimeScrubber } from "./TimeScrubber";
 import { useT } from "../i18n";
 
 /**
@@ -46,39 +47,41 @@ export function TimeControls() {
   return (
     <div
       data-testid="time-controls"
-      className="panel-glass pointer-events-auto w-full rounded-xl border px-4 py-3 shadow-xl shadow-ink/10 backdrop-blur-md md:w-auto"
+      className="panel-glass pointer-events-auto w-full rounded-xl border px-4 py-3 shadow-xl shadow-ink/10 backdrop-blur-md md:w-[min(28rem,calc(100vw-2rem))]"
     >
       {engineStatus === "error" ? (
         <p className="max-w-xs text-xs text-danger-ink">
           {t("time.engineError", { error: engineError ?? "unknown" })}
         </p>
       ) : (
-        <div className="flex flex-col items-center gap-2">
-          <div className="flex items-baseline gap-3">
-            <span className="font-mono text-lg font-semibold tabular-nums text-ink">
+        <div className="flex flex-col gap-2">
+          <div className="flex flex-wrap items-baseline gap-x-2">
+            <span className="text-2xl leading-none font-bold tracking-tight tabular-nums text-ink">
               {engineStatus === "ready" ? clockText : "--:--:--"}
             </span>
             <span className="text-xs text-ink-muted">
               {t("time.bangkok")}{engineStatus === "loading" ? t("time.startingEngine") : ""}
             </span>
             {engineStatus === "ready" && (
-              <span className="text-xs text-ink-muted">
+              <span className="ml-auto rounded-md bg-note-bg px-2 py-0.5 text-xs tabular-nums text-note-ink">
                 {vehicleCount === 1
                   ? t("time.trainsOne", { count: 1 })
                   : t("time.trainsOther", { count: vehicleCount })}
               </span>
             )}
           </div>
-          <div className="flex items-center gap-1">
+          <TimeScrubber />
+          <div className="flex items-center gap-1 rounded-lg bg-surface-sunken p-1">
             {WARPS.map((w) => (
               <button
                 key={w}
+                aria-pressed={w === warp}
                 type="button"
                 disabled={engineStatus !== "ready"}
                 onClick={() => activeSimClient.current?.setWarp(w)}
-                className={`rounded-md px-3.5 py-2.5 text-sm font-medium transition-colors disabled:opacity-40 md:px-2 md:py-1 md:text-xs ${
+                className={`flex-1 rounded-md px-1 py-2.5 text-sm font-medium transition-colors disabled:opacity-40 md:px-2 md:py-1 md:text-xs ${
                   w === warp
-                    ? "bg-ink text-surface"
+                    ? "bg-sign text-sign-ink"
                     : "bg-surface-sunken text-ink-muted hover:bg-edge hover:text-ink"
                 }`}
               >
@@ -89,13 +92,13 @@ export function TimeControls() {
               type="button"
               disabled={engineStatus !== "ready"}
               onClick={() => activeSimClient.current?.resetToNow()}
-              className="ml-2 rounded-md bg-surface-sunken px-3.5 py-2.5 text-sm font-medium text-ink-muted transition-colors hover:bg-edge hover:text-ink disabled:opacity-40 md:px-2 md:py-1 md:text-xs"
+              className="ml-1 rounded-md border-l border-edge px-2 py-2.5 text-sm font-medium text-ink-muted transition-colors hover:bg-edge hover:text-ink disabled:opacity-40 md:px-2 md:py-1 md:text-xs"
             >
               {t("time.now")}
             </button>
           </div>
           {validation && (
-            <p className="text-[10px] text-ink-muted">
+            <p className="border-t border-edge pt-2 text-center text-[10px] text-ink-muted">
               {t("time.validationFeed", {
                 feedVersion: validation.feedVersion,
                 routes: validation.routes,

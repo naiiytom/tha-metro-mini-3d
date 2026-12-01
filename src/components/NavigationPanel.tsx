@@ -13,7 +13,6 @@ import { AboutTab } from "./tabs/AboutTab";
 interface TabItem {
   id: NavigationTab;
   label: string;
-  icon: string;
   description: string;
 }
 
@@ -36,15 +35,16 @@ export function NavigationPanel() {
   const selectedRunIdx = useAppStore((s) => s.selectedRunIdx);
 
   const tabs: TabItem[] = [
-    { id: "lines", label: t("nav.tabLines"), icon: "🚇", description: t("nav.tabLinesDesc") },
-    { id: "stations", label: t("nav.tabStations"), icon: "🔍", description: t("nav.tabStationsDesc") },
-    { id: "route", label: t("nav.tabRoute"), icon: "🧭", description: t("nav.tabRouteDesc") },
-    { id: "about", label: t("nav.tabAbout"), icon: "ℹ️", description: t("nav.tabAboutDesc") },
+    { id: "lines", label: t("nav.tabLines"), description: t("nav.tabLinesDesc") },
+    { id: "stations", label: t("nav.tabStations"), description: t("nav.tabStationsDesc") },
+    { id: "route", label: t("nav.tabRoute"), description: t("nav.tabRouteDesc") },
+    { id: "about", label: t("nav.tabAbout"), description: t("nav.tabAboutDesc") },
   ];
 
-  const { sheetRef, handleRef, contentRef, snapTo, translateY } = useBottomSheet({
+  const { sheetRef, handleRef, contentRef, snapTo, translateY, isDragging } = useBottomSheet({
     initialDetent: sheetDetent,
     peekHeight: 140,
+    halfRatio: 0.55,
     onDetentChange: setSheetDetent,
   });
 
@@ -129,6 +129,7 @@ export function NavigationPanel() {
     if (targetIdx !== -1) {
       e.preventDefault();
       const targetTab = TAB_ORDER[targetIdx];
+      if (isMobile && sheetDetent === "peek") snapTo("half");
       setExpanded(true);
       saveCollapsed(browserStorage(), false);
       setActiveTab(targetTab);
@@ -150,30 +151,30 @@ export function NavigationPanel() {
           onClick={() => setUiHidden(false)}
           aria-label={t("nav.showUi")}
           title={t("nav.showUi")}
-          className="fixed left-4 top-4 z-40 flex h-11 w-11 items-center justify-center rounded-full panel-glass border border-edge text-ink shadow-lg hover:bg-surface md:h-10 md:w-10 pointer-events-auto"
+          className="fixed left-4 top-4 z-40 flex h-11 items-center justify-center rounded-full px-3 text-xs font-semibold panel-glass border border-edge text-ink shadow-lg hover:bg-surface md:h-10 pointer-events-auto"
         >
-          👁️
+          {t("nav.showUi")}
         </button>
       )}
       <nav
         ref={isMobile ? sheetRef : undefined}
         aria-label={t("nav.ariaLabel")}
         data-testid="navigation-panel"
-        style={isMobile && translateY !== undefined ? { transform: `translateY(${translateY}px)` } : undefined}
-        className={`panel-glass pointer-events-auto overflow-hidden transition-all ${
+        style={isMobile ? { height: `calc(85dvh - ${translateY}px + env(safe-area-inset-bottom))` } : undefined}
+        className={`panel-glass pointer-events-auto overflow-hidden ${
           isMobile
-            ? "fixed inset-x-0 bottom-0 z-30 flex h-[85dvh] max-h-[85dvh] w-full flex-col rounded-t-[28px] rounded-b-none border-t border-edge border-x-0 border-b-0 pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[max(0rem,env(safe-area-inset-left))] pr-[max(0rem,env(safe-area-inset-right))]"
+            ? "fixed inset-x-0 bottom-0 z-30 flex max-h-[85dvh] w-full flex-col rounded-t-[28px] rounded-b-none border-t border-edge border-x-0 border-b-0 pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[max(0rem,env(safe-area-inset-left))] pr-[max(0rem,env(safe-area-inset-right))]"
             : `absolute left-4 top-4 z-20 rounded-2xl border max-h-[calc(100dvh-2rem)] ${
-                expanded ? "w-88" : "w-12"
+                expanded ? "w-88" : "w-max"
               }`
-        } ${uiHidden ? (isMobile ? "translate-y-full hidden" : "hidden") : ""}`}
+        } ${isMobile && !isDragging ? "motion-safe:transition-[height] motion-safe:duration-200" : ""} ${uiHidden ? (isMobile ? "translate-y-full hidden" : "hidden") : ""}`}
       >
       {/* Mobile Drag Handle */}
       {isMobile && (
         <div
           ref={handleRef}
           data-testid="bottom-sheet-handle"
-          className="flex justify-center pt-2.5 pb-1 cursor-grab touch-none select-none"
+          className="flex shrink-0 justify-center pt-2.5 pb-1 cursor-grab touch-none select-none"
         >
           <div className="h-1.5 w-10 rounded-full bg-ink-subtle/40 hover:bg-ink-subtle/60 transition-colors" />
         </div>
@@ -181,10 +182,10 @@ export function NavigationPanel() {
 
       {/* Header — shown on mobile, and on desktop only when expanded */}
       {(isMobile || expanded) && (
-        <div className="flex items-center justify-between gap-2 border-b border-edge px-3.5 py-2">
+        <div className="metro-masthead flex items-center justify-between gap-1 px-3 py-2.5">
           <div className="min-w-0 flex-1">
-            <h1 className="truncate text-sm font-semibold text-ink">Greater Bangkok Metro Mini 3D</h1>
-            <p className="truncate text-xs text-ink-muted">
+            <h1 className="text-balance text-[15px] font-bold leading-tight">{t("nav.title")}</h1>
+            <p className="mt-0.5 truncate text-[11px] text-blue-100">
               {mapReady ? t("nav.subtitle") : t("nav.loadingMap")}
             </p>
           </div>
@@ -195,7 +196,7 @@ export function NavigationPanel() {
             onClick={togglePrimaryLang}
             aria-label={t("nav.switchLanguage", { current: primaryLang.toUpperCase() })}
             title={t("nav.switchLanguage", { current: primaryLang.toUpperCase() })}
-            className="flex h-11 min-h-[44px] shrink-0 items-center justify-center rounded-full border border-edge bg-surface-sunken/80 px-2 text-[11px] font-bold text-ink hover:bg-surface md:h-8 md:min-h-0"
+            className="flex h-11 min-h-[44px] shrink-0 items-center justify-center rounded-md border border-white/40 px-2 text-[11px] font-bold hover:bg-white/15 md:h-8 md:min-h-0"
           >
             {primaryLang === "en" ? "EN / TH" : "TH / EN"}
           </button>
@@ -206,7 +207,7 @@ export function NavigationPanel() {
             onClick={() => setUiHidden(true)}
             aria-label={t("nav.hideUi")}
             title={t("nav.hideUi")}
-            className="flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg text-sm text-ink-muted hover:bg-surface-sunken md:h-8 md:w-8 md:min-h-0 md:min-w-0"
+            className="flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg text-sm hover:bg-white/15 md:h-8 md:w-8 md:min-h-0 md:min-w-0"
           >
             ✕
           </button>
@@ -218,7 +219,7 @@ export function NavigationPanel() {
             aria-expanded={expanded}
             aria-label={expanded ? t("nav.collapsePanel") : t("nav.expandPanel")}
             title={expanded ? t("nav.collapsePanelShort") : t("nav.expandPanelShort")}
-            className="hidden md:flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-semibold text-ink-muted hover:bg-surface-sunken"
+            className="hidden md:flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-semibold hover:bg-white/15"
           >
             ▲
           </button>
@@ -248,7 +249,7 @@ export function NavigationPanel() {
         onKeyDown={handleKeyDown}
         className={`flex ${
           isMobile || expanded ? "flex-row border-b" : "flex-col gap-1 py-1"
-        } border-edge bg-surface-sunken/80 p-1`}
+        } border-edge bg-surface-raised p-1`}
       >
         {tabs.map((tab) => {
           const isSelected = (isMobile || expanded) && activeTab === tab.id;
@@ -269,15 +270,14 @@ export function NavigationPanel() {
               className={`flex items-center justify-center gap-1.5 rounded-lg text-xs font-medium transition-all ${
                 isMobile || expanded
                   ? "flex-1 min-h-[44px] py-2 md:min-h-0 md:py-1.5"
-                  : "h-9 w-9 p-0 mx-auto"
+                  : "mx-1 min-h-9 px-2"
               } ${
                 isSelected
-                  ? "bg-surface text-ink shadow-sm ring-1 ring-edge"
+                  ? "bg-sign text-sign-ink"
                   : "text-ink-muted hover:bg-surface/50 hover:text-ink"
               }`}
             >
-              <span className="text-base leading-none md:text-sm">{tab.icon}</span>
-              {(isMobile || expanded) && <span className="hidden sm:inline">{tab.label}</span>}
+              {tab.label}
             </button>
           );
         })}
@@ -290,9 +290,10 @@ export function NavigationPanel() {
           role="tabpanel"
           id={`tabpanel-${currentTab}`}
           aria-labelledby={`tab-${currentTab}`}
-          className="flex-1 overflow-y-auto overscroll-contain p-2 md:max-h-[calc(100dvh-8rem)]"
+          inert={isMobile && sheetDetent === "peek"}
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2 md:max-h-[calc(100dvh-8rem)]"
         >
-          {currentTab === "lines" && <LinesTab />}
+          {currentTab === "lines" && <LinesTab isMobile={isMobile} />}
           {currentTab === "stations" && <StationsTab />}
           {currentTab === "route" && <RouteTab />}
           {currentTab === "about" && <AboutTab />}

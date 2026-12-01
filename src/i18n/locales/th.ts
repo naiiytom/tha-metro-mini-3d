@@ -30,6 +30,7 @@ export const th: Record<TranslationKey, string> = {
   // Lines Tab & Line Selector
   "lines.networkStats": "{total} สาย ({simulated} จำลองเดินรถ)",
   "lines.stationStats": "{count} สถานี",
+  "lines.oneLine": "1 สาย",
   "lines.lineCount": "{count} สาย",
   "lines.preRevenueSection": "โครงการส่วนต่อขยาย",
   "lines.inspectHint": "คลิกที่ขบวนรถหรือสถานีเพื่อดูข้อมูล",
@@ -43,6 +44,8 @@ export const th: Record<TranslationKey, string> = {
   "lines.badgeTrackOnly": "เฉพาะราง",
 
   // Stations Tab & Search
+  "view.mapSettings": "การตั้งค่าแผนที่",
+  "stations.useLocation": "ใช้ตำแหน่งของฉัน",
   "stations.findStation": "ค้นหาสถานี",
   "stations.searchPlaceholder": "ค้นหาหรือเลือกสถานี…",
   "stations.nearestStation": "สถานีที่ใกล้ที่สุด",
@@ -167,7 +170,7 @@ export const th: Record<TranslationKey, string> = {
   "follow.recenter": "จัดกึ่งกลาง",
   "follow.recenterTitle": "จัดมุมกล้องกึ่งกลางขบวนรถ",
   "follow.recenterAria": "จัดมุมกล้องกึ่งกลาง",
-  "follow.unfollow": "✕ ยกเลิกการติดตาม",
+  "follow.unfollow": "ยกเลิกการติดตาม",
   "follow.unfollowAria": "ยกเลิกการติดตามขบวนรถ",
   "tooltip.trainFallback": "ขบวน {runIdx}",
   "tooltip.tripEnded": "สิ้นสุดการเดินรถ",

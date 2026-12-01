@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { lngLatToLocal, localToLngLat } from "../../map/coordinates";
 import { findStationHub } from "../../stations/stationHubs";
 import { formatDistance, geoErrorMessage, nearestStation } from "../../search/stationSearch";
@@ -24,11 +24,8 @@ export function StationsTab() {
   const primaryLang = useAppStore((s) => s.primaryLang);
 
   const [geo, setGeo] = useState<GeoState>({ status: "idle" });
-  const requestedRef = useRef(false);
 
-  useEffect(() => {
-    if (requestedRef.current) return;
-    requestedRef.current = true;
+  const findNearest = () => {
     if (typeof navigator === "undefined" || !("geolocation" in navigator)) {
       setGeo({ status: "error", code: 0 });
       return;
@@ -44,7 +41,7 @@ export function StationsTab() {
       (err) => setGeo({ status: "error", code: err.code }),
       { timeout: 8000, maximumAge: 300_000 },
     );
-  }, []);
+  };
 
   const visibleStations = useMemo(() => {
     const list: StationInfo[] = [];
@@ -88,11 +85,16 @@ export function StationsTab() {
       />
 
       <div className="rounded-lg bg-surface-sunken p-2.5">
-        <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+        <p className="text-sm font-semibold text-ink">
           {t("stations.nearestStation")}
         </p>
+        {(geo.status === "idle" || (geo.status === "error" && geo.code !== 0)) && (
+          <button type="button" onClick={findNearest} className="mt-2 min-h-11 rounded-lg bg-sign px-4 text-sm font-semibold text-sign-ink">
+            {t("stations.useLocation")}
+          </button>
+        )}
         {geo.status === "loading" && (
-          <p className="mt-1 text-xs text-ink-muted">{t("stations.findingLocation")}</p>
+          <p role="status" className="mt-1 text-xs text-ink-muted">{t("stations.findingLocation")}</p>
         )}
         {geo.status === "error" && (
           <p className="mt-1 text-xs text-ink-muted">

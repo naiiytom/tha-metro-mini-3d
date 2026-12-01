@@ -42,8 +42,8 @@ export function AboutTab() {
 
       <details className="group rounded-lg border border-edge p-2.5">
         <summary className="flex cursor-pointer list-none items-center justify-between font-medium text-ink">
-          <span>⌨ {t("about.keyboardControls")}</span>
-          <span className="text-[10px] text-ink-muted transition-transform group-open:rotate-180">▼</span>
+          <span>{t("about.keyboardControls")}</span>
+          <span aria-hidden="true" className="text-[10px] text-ink-muted transition-transform group-open:rotate-180">▼</span>
         </summary>
         <div className="mt-2 space-y-1.5 border-t border-edge pt-2 leading-relaxed">
           <p className="text-[11px] text-ink-muted">{t("about.keyboardControlsDesc")}</p>
@@ -76,7 +76,7 @@ export function AboutTab() {
         <h3 className="font-medium text-ink">{t("about.dataSources")}</h3>
         <ul className="mt-1.5 space-y-1 leading-relaxed">
           <li>
-            • <strong>{t("about.trackGeometry")}</strong> ©{" "}
+            <strong>{t("about.trackGeometry")}</strong> ©{" "}
             <a
               href="https://www.openstreetmap.org"
               target="_blank"
@@ -88,10 +88,10 @@ export function AboutTab() {
             {t("about.osmContributors")}
           </li>
           <li>
-            • <strong>{t("about.timetablesStations")}</strong> {t("about.namtangAttribution")}
+            <strong>{t("about.timetablesStations")}</strong> {t("about.namtangAttribution")}
           </li>
           <li>
-            • <strong>{t("about.vectorBasemap")}</strong>{" "}
+            <strong>{t("about.vectorBasemap")}</strong>{" "}
             <a
               href="https://openfreemap.org"
               target="_blank"
@@ -124,7 +124,7 @@ export function AboutTab() {
             rel="noreferrer"
             className="flex flex-1 items-center justify-center gap-1.5 rounded-md bg-accent px-3 py-2 text-xs font-semibold text-accent-ink transition-opacity hover:opacity-90"
           >
-            <span>💖</span> {t("about.sponsorGithub")}
+            {t("about.sponsorGithub")}
           </a>
         </div>
         <div className="mt-2 rounded-md bg-surface-sunken/80 p-2 text-[11px] leading-relaxed">

@@ -138,8 +138,8 @@ export function StationCombobox({
   let flatIndex = -1;
 
   return (
-    <div className="px-4 py-2">
-      <label className="mb-1 block text-[10px] uppercase tracking-wide text-ink-muted">
+    <div className="py-2">
+      <label className="mb-1 block text-sm font-semibold text-ink">
         {label}
         <input
           type="text"
@@ -161,7 +161,7 @@ export function StationCombobox({
           }}
           onKeyDown={onKeyDown}
           placeholder={resolvedPlaceholder}
-          className="mt-1 block w-full rounded-md border border-edge bg-surface px-2 py-1.5 text-sm text-ink"
+          className="mt-2 block min-h-11 w-full rounded-xl border border-edge bg-surface-raised px-3 text-base font-normal text-ink placeholder:text-ink-muted focus:border-sign"
         />
       </label>
 
@@ -218,7 +218,7 @@ export function StationCombobox({
                             onPick(s);
                             rawDispatch({ type: "pick", label: primaryName });
                           }}
-                          className={`flex w-full items-center gap-2 px-2 py-1.5 text-left text-xs text-ink-muted hover:bg-surface-sunken ${
+                          className={`flex w-full items-center gap-2 min-h-11 px-3 py-2 text-left text-sm text-ink-muted hover:bg-surface-sunken ${
                             state.activeIndex === index ? "bg-surface-sunken" : ""
                           }`}
                         >
@@ -227,9 +227,9 @@ export function StationCombobox({
                               <span key={routeIdx} className="inline-block h-2 w-2 rounded-full" style={{ background: routes[routeIdx]?.color ?? "#64748b" }} />
                             ))}
                           </span>
-                          <span className="min-w-0 flex-1 truncate">
-                            <span className="font-semibold text-ink">{primaryName}</span>
-                            {subtitle && <span className="ml-1.5 text-[11px] text-ink-subtle">{subtitle}</span>}
+                          <span className="min-w-0 flex-1">
+                            <span className="block font-semibold text-ink">{primaryName}</span>
+                            {subtitle && <span className="block text-xs text-ink-muted">{subtitle}</span>}
                           </span>
                           {s.interchanges.length > 0 && (
                             <span className="shrink-0 text-[10px] text-ink-subtle" title={t("stations.interchangeTitle")}>

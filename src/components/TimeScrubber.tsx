@@ -62,36 +62,34 @@ export function TimeScrubber() {
     client.setClock(dayStart + nextSec * 1000, client.getClockParams().warp);
   };
 
+  const minute = Math.floor(sec / STEP_SEC) * STEP_SEC;
+
   return (
-    <div
-      data-testid="time-scrubber"
-      className="panel-glass pointer-events-auto w-full rounded-xl border px-4 py-2.5 shadow-xl shadow-ink/10 backdrop-blur-md md:w-[min(32rem,calc(100vw-2rem))]"
-    >
-      <div className="flex items-center gap-3">
-        <span className="shrink-0 text-[10px] uppercase tracking-wide text-ink-muted">
-          {t("time.scrub")}
-        </span>
-        <input
-          type="range"
-          min={0}
-          max={DAY_SEC - STEP_SEC}
-          step={STEP_SEC}
-          value={Math.min(sec, DAY_SEC - STEP_SEC)}
-          aria-label={t("time.scrubAriaLabel")}
-          onPointerDown={() => setDragging(true)}
-          onPointerUp={() => setDragging(false)}
-          onPointerCancel={() => setDragging(false)}
-          onChange={(e) => {
-            const next = Number(e.target.value);
-            setSec(next);
-            scrubTo(next);
-          }}
-          className="h-2.5 w-full cursor-pointer appearance-none rounded-full bg-edge accent-ink md:h-1.5"
-        />
-        <span className="w-12 shrink-0 text-right font-mono text-xs tabular-nums text-ink-muted">
-          {formatServiceSec(sec)}
-        </span>
-      </div>
+    <div data-testid="time-scrubber" className="flex items-center gap-3">
+      <span className="shrink-0 text-[10px] uppercase tracking-wide text-ink-muted">
+        {t("time.scrub")}
+      </span>
+      <input
+        type="range"
+        min={0}
+        max={DAY_SEC - STEP_SEC}
+        step={STEP_SEC}
+        value={minute}
+        aria-valuetext={formatServiceSec(minute)}
+        aria-label={t("time.scrubAriaLabel")}
+        onPointerDown={() => setDragging(true)}
+        onPointerUp={() => setDragging(false)}
+        onPointerCancel={() => setDragging(false)}
+        onChange={(e) => {
+          const next = Number(e.target.value);
+          setSec(next);
+          scrubTo(next);
+        }}
+        className="h-6 min-w-0 flex-1 cursor-pointer accent-sign"
+      />
+      <span className="w-12 shrink-0 text-right font-mono text-xs tabular-nums text-ink-muted">
+        {formatServiceSec(sec)}
+      </span>
     </div>
   );
 }

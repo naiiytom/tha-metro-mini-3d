@@ -3,10 +3,9 @@ import { groupLinesByOperator } from "../../data/operators";
 import { LineRow } from "../LineRow";
 import { ViewControls } from "../ViewControls";
 import { TimeControls } from "../TimeControls";
-import { TimeScrubber } from "../TimeScrubber";
 import { useT } from "../../i18n";
 
-export function LinesTab() {
+export function LinesTab({ isMobile }: { isMobile: boolean }) {
   const t = useT();
   const routes = useAppStore((s) => s.routes);
   const stations = useAppStore((s) => s.stations);
@@ -21,10 +20,15 @@ export function LinesTab() {
 
   return (
     <div data-testid="lines-tab" className="px-1 py-1">
+      {isMobile && (
+        <div className="mb-2">
+          <TimeControls />
+        </div>
+      )}
       {/* Network Stats Summary */}
       <div
         data-testid="network-stats"
-        className="mb-2 flex items-center justify-between rounded-md bg-surface-sunken/80 px-2.5 py-1.5 text-[11px] text-ink-muted"
+        className="mb-2 flex items-center justify-between border-b border-edge px-1 py-2 text-[11px] text-ink-muted"
       >
         <span>
           {t("lines.networkStats", { total: routes.length, simulated: simulatedCount })}
@@ -35,22 +39,24 @@ export function LinesTab() {
       </div>
 
       {operatorGroups.length > 0 ? (
-        <div className="space-y-3">
-          {operatorGroups.map((group) => (
-            <div key={group.operator.id} data-testid={`operator-group-${group.operator.id}`} className="space-y-1">
-              <div className="flex items-center gap-2 px-1 pt-1">
+        <div className="divide-y divide-edge">
+          {operatorGroups.map((group, index) => (
+            <details key={group.operator.id} open={index === 0} data-testid={`operator-group-${group.operator.id}`} className="metro-disclosure">
+              <summary className="flex min-h-12 cursor-pointer items-center gap-2 rounded-md px-2 hover:bg-surface-sunken">
                 <span
-                  className="h-3 w-1 shrink-0 rounded-full"
+                  className="h-5 w-1 shrink-0 rounded-full"
                   style={{ backgroundColor: group.operator.brandColor }}
                   aria-hidden="true"
                 />
-                <span className="text-xs font-semibold text-ink">
+                <span className="text-sm font-semibold text-ink">
                   {primaryLang === "th" && group.operator.nameTh ? group.operator.nameTh : group.operator.nameEn}
                 </span>
-                <span className="ml-auto text-[10px] font-medium text-ink-subtle">
-                  {t("lines.lineCount", { count: group.activeLines.length + group.preRevenueLines.length })}
+                <span className="ml-auto text-[11px] font-medium text-ink-muted">
+                  {group.activeLines.length + group.preRevenueLines.length === 1
+                    ? t("lines.oneLine")
+                    : t("lines.lineCount", { count: group.activeLines.length + group.preRevenueLines.length })}
                 </span>
-              </div>
+              </summary>
 
               {group.activeLines.length > 0 && (
                 <ul className="space-y-0.5">
@@ -72,7 +78,7 @@ export function LinesTab() {
                   </ul>
                 </div>
               )}
-            </div>
+            </details>
           ))}
         </div>
       ) : (
@@ -83,13 +89,12 @@ export function LinesTab() {
         </ul>
       )}
 
-      {/* Mobile Time Scrubber & Controls */}
-      <div className="mt-3 space-y-2 md:hidden">
-        <TimeScrubber />
-        <TimeControls />
-      </div>
-
-      <ViewControls />
+      <details className="metro-disclosure mt-2 border-t border-edge">
+        <summary className="flex min-h-12 cursor-pointer items-center justify-between rounded-md px-2 text-sm font-semibold text-ink hover:bg-surface-sunken">
+          {t("view.mapSettings")}
+        </summary>
+        <ViewControls />
+      </details>
     </div>
   );
 }

@@ -26,13 +26,14 @@ export function LineRow({ line, routeIdx }: LineRowProps) {
         type="button"
         aria-pressed={visible}
         onClick={() => toggleRoute(routeIdx)}
-        className={`flex w-full items-center gap-2 rounded-md px-3 py-2.5 text-left text-sm transition-colors hover:bg-surface-sunken md:px-1.5 md:py-1 md:text-xs ${
-          visible ? "text-ink" : "text-ink-subtle"
+        className={`flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm transition-colors hover:bg-surface-sunken md:px-2 md:py-1.5 md:text-[13px] ${
+          visible ? "text-ink" : "text-ink-muted"
         }`}
       >
         <span
-          className="inline-block h-2 w-4 shrink-0 rounded-sm"
-          style={{ background: line.color, opacity: visible ? 1 : 0.3 }}
+          aria-hidden="true"
+          className={`h-3 w-3 shrink-0 rounded-full border-[3px] ${visible ? "bg-surface" : "border-dashed"}`}
+          style={{ borderColor: visible ? line.color : "var(--ink-muted)" }}
         />
         <span className="truncate">{displayName}</span>
         {line.preRevenue ? (

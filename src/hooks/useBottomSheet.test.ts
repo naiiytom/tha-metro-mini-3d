@@ -18,6 +18,11 @@ describe("useBottomSheet detent calculations", () => {
     expect(getDetentY("peek", frameH)).toBe(778);
   });
 
+  it("keeps the half sheet usable on short phones and caps it at full height", () => {
+    expect(getDetentY("half", 568)).toBeCloseTo(568 * 0.85 - 340);
+    expect(getDetentY("half", 375)).toBe(0);
+  });
+
   it("applies rubber banding when pulling beyond bounds", () => {
     const minY = 0;
     const maxY = 778;
@@ -105,8 +110,7 @@ describe("useBottomSheet hook lifecycle", () => {
       window.dispatchEvent(new Event("resize"));
     });
 
-    // In 800px height: sheetH = 680, half visible = 320 -> Y = 680 - 320 = 360
-    expect(result.current.translateY).toBe(360);
+    expect(result.current.translateY).toBe(340);
   });
 });
 

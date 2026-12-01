@@ -4,11 +4,12 @@ import { MapContainer } from "./components/MapContainer";
 import { NavigationPanel } from "./components/NavigationPanel";
 import { StationBoard } from "./components/StationBoard";
 import { TimeControls } from "./components/TimeControls";
-import { TimeScrubber } from "./components/TimeScrubber";
+import { useIsMobile } from "./hooks/useIsMobile";
 import { TrainInspector } from "./components/TrainInspector";
 import { useAppStore } from "./stores/useAppStore";
 
 export default function App() {
+  const isMobile = useIsMobile();
   const uiHidden = useAppStore((s) => s.uiHidden);
   const primaryLang = useAppStore((s) => s.primaryLang);
 
@@ -40,10 +41,11 @@ export default function App() {
       >
         <TrainInspector />
         <StationBoard />
-        <div className="hidden md:pointer-events-none md:absolute md:inset-x-0 md:bottom-4 md:flex md:flex-col md:items-center md:gap-2">
-          <TimeScrubber />
-          <TimeControls />
-        </div>
+        {!isMobile && !uiHidden && (
+          <div className="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center">
+            <TimeControls />
+          </div>
+        )}
       </div>
     </div>
   );

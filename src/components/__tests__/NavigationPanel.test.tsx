@@ -75,11 +75,28 @@ describe("NavigationPanel tab switching", () => {
     render(<NavigationPanel />);
     expect(screen.getByTestId("lines-tab")).toBeTruthy();
     expect(screen.getByTestId("network-stats")).toBeTruthy();
+    expect(screen.queryByTestId("time-controls")).toBeNull();
 
     fireEvent.click(screen.getByRole("tab", { name: /stations/i }));
     expect(useAppStore.getState().activeTab).toBe("stations");
     expect(screen.getByTestId("stations-tab")).toBeTruthy();
     expect(screen.queryByTestId("lines-tab")).toBeNull();
+  });
+
+  it("requests location only when the nearest-station action is chosen", () => {
+    const getCurrentPosition = vi.fn();
+    const original = Object.getOwnPropertyDescriptor(navigator, "geolocation");
+    Object.defineProperty(navigator, "geolocation", { configurable: true, value: { getCurrentPosition } });
+    try {
+      render(<NavigationPanel />);
+      fireEvent.click(screen.getByRole("tab", { name: /stations/i }));
+      expect(getCurrentPosition).not.toHaveBeenCalled();
+      fireEvent.click(screen.getByRole("button", { name: "Use my location" }));
+      expect(getCurrentPosition).toHaveBeenCalledTimes(1);
+    } finally {
+      if (original) Object.defineProperty(navigator, "geolocation", original);
+      else Reflect.deleteProperty(navigator, "geolocation");
+    }
   });
 
   it("switches to Route tab and About tab on click", () => {
@@ -248,7 +265,10 @@ describe("NavigationPanel mobile bottom sheet", () => {
 
   it("renders mobile TimeScrubber and TimeControls inside LinesTab on mobile", () => {
     render(<NavigationPanel />);
-    expect(screen.getByTestId("time-scrubber")).toBeTruthy();
+    fireEvent.click(screen.getByRole("tab", { name: /lines/i }));
+    expect(screen.getByTestId("lines-tab").firstElementChild).toContainElement(screen.getByTestId("time-controls"));
+    expect(screen.getByRole("slider")).toHaveAttribute("aria-valuetext", expect.stringMatching(/^\d\d:\d\d$/));
+    expect(screen.getByRole("button", { pressed: true, name: "1×" })).toBeTruthy();
     expect(screen.getByTestId("time-controls")).toBeTruthy();
   });
 
