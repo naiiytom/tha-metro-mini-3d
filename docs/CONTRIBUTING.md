@@ -95,4 +95,4 @@ Any scraped source is a fallback for the **offline preprocessor only**, subject 
 1. Branch off `main`.
 2. Run `npm run build` (type-check + build) and `npm test`; if you touched Rust, `npm run rust:test` and `npm run rust:lint`.
 3. Update `ENGINE_CONTRACT.md` if you changed anything crossing the Rust↔TS boundary.
-4. Open a pull request describing your changes and rationale.
+4. Open a pull request describing your changes and rationale. CI (`.github/workflows/ci.yml`) runs the type-check, Vitest, production build, bundle budget, `cargo fmt --check`, clippy and `cargo test` on every pull request and on `main`.
