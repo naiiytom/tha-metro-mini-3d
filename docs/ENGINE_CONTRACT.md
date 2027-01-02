@@ -489,7 +489,7 @@ Main → worker:
 Worker → main:
 
 ```ts
-{ kind: "ready", validation: ValidationSummary }
+{ kind: "ready", validation: ValidationSummary } // + worker-added `standInDate`, see below
 { kind: "error", message: string }
 { kind: "frame", simEpochMs: number, count: number, evalMs: number, truncated: boolean, buffer: ArrayBuffer } // transferred
 ```
@@ -510,6 +510,13 @@ Worker → main:
   `verify-perf.mjs` proxied it with `maxCount < MAX_VEHICLES`, which silently
   rots if the two constants ever drift apart.
 - Warp changes rebase the clock so sim time is continuous.
+- **Dates the cache doesn't cover run on a stand-in date** (`src/sim/serviceDate.ts`).
+  The engine reports zero vehicles outside its services' `start_date`–`end_date`,
+  which emptied the map on 2027-01-01 when the 20261113 feed's calendars ended.
+  The worker swaps in the latest covered date with the same weekday, for
+  `evaluate` and every query, and reports it as `validation.standInDate`
+  (YYYYMMDD, `null` when today is covered) so the UI can say so. This is a
+  fallback, not a replacement for refreshing the feed.
 - If the buffer pool is empty (main thread hasn't returned buffers), skip the
   tick — never allocate unboundedly, never block.
 - **Tick cadence is mutable, not a fixed 10 Hz constant** (roadmap item 2, eco

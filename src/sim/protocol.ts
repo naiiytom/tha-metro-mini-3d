@@ -38,6 +38,9 @@ export interface ValidationSummary {
   patterns: number;
   runs: number;
   services: number;
+  /** Date (YYYYMMDD) whose timetable is running because the cache doesn't cover
+   *  today, or null when it does. Added by the worker, not by the engine. */
+  standInDate: number | null;
 }
 
 // ---- UI-rate schedule queries (contract §7) --------------------------------

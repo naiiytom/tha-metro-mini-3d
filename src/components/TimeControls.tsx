@@ -21,12 +21,22 @@ const clockFormat = new Intl.DateTimeFormat("en-GB", {
   hour12: false,
 });
 
+const standInDateFormat = {
+  en: new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }),
+  th: new Intl.DateTimeFormat("th-TH", { dateStyle: "long", timeZone: "UTC" }),
+};
+
+/** YYYYMMDD as a Date at UTC midnight. */
+const isoDate = (yyyymmdd: number) =>
+  new Date(String(yyyymmdd).replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3"));
+
 export function TimeControls() {
   const engineStatus = useAppStore((s) => s.engineStatus);
   const engineError = useAppStore((s) => s.engineError);
   const validation = useAppStore((s) => s.validation);
   const warp = useAppStore((s) => s.warp);
   const vehicleCount = useAppStore((s) => s.vehicleCount);
+  const primaryLang = useAppStore((s) => s.primaryLang);
   const t = useT();
   const [clockText, setClockText] = useState("--:--:--");
 
@@ -97,6 +107,16 @@ export function TimeControls() {
               {t("time.now")}
             </button>
           </div>
+          {validation?.standInDate != null && (
+            <p
+              data-testid="stand-in-timetable-note"
+              className="rounded bg-note-bg px-2 py-1 text-[10px] leading-snug text-note-ink"
+            >
+              {t("notes.standInTimetable", {
+                date: standInDateFormat[primaryLang].format(isoDate(validation.standInDate)),
+              })}
+            </p>
+          )}
           {validation && (
             <p className="border-t border-edge pt-2 text-center text-[10px] text-ink-muted">
               {t("time.validationFeed", {
