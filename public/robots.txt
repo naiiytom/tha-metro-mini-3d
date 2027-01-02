@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+# Binary timetable cache and its build report: nothing to index.
+Disallow: /data/

@@ -3,14 +3,105 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23173b81'/%3E%3Ccircle cx='50' cy='50' r='27' fill='none' stroke='white' stroke-width='12'/%3E%3C/svg%3E"
-    />
     <title>Greater Bangkok Metro Mini 3D</title>
+    <meta
+      name="description"
+      content="Explore Bangkok's BTS, MRT, SRT and Airport Rail Link in 3D. Trains move to the published timetable, and you can jump to any time of day."
+    />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://metro.itstom.me/" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Greater Bangkok Metro Mini 3D" />
+    <meta property="og:title" content="Greater Bangkok Metro Mini 3D" />
+    <meta
+      property="og:description"
+      content="Watch Bangkok's trains run to the timetable on a 3D map of the BTS, MRT, SRT and Airport Rail Link."
+    />
+    <meta property="og:url" content="https://metro.itstom.me/" />
+    <meta property="og:image" content="https://metro.itstom.me/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Bangkok's rail lines in their own colours on a dark 3D map of the city"
+    />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="th_TH" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://metro.itstom.me/#app",
+            "name": "Greater Bangkok Metro Mini 3D",
+            "url": "https://metro.itstom.me/",
+            "description": "Interactive 3D map of Bangkok's urban rail network, with trains placed by the published timetable.",
+            "applicationCategory": "TravelApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript, WebGL 2.0 and WebAssembly",
+            "inLanguage": ["en", "th"],
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "THB" },
+            "license": "https://opensource.org/license/mit",
+            "image": "https://metro.itstom.me/og-image.jpg",
+            "sameAs": "https://github.com/naiiytom/tha-metro-mini-3d"
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://metro.itstom.me/#network",
+            "name": "Greater Bangkok rail network and timetable",
+            "description": "Track geometry, stations and scheduled trips for Bangkok's urban rail lines, combined from OpenStreetMap and the Namtang GTFS feed for display in the app.",
+            "url": "https://metro.itstom.me/",
+            "isAccessibleForFree": true,
+            "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+            "isBasedOn": ["https://www.openstreetmap.org/", "https://namtang-api.otp.go.th/opendata"],
+            "creditText": "© OpenStreetMap contributors (ODbL) · Namtang / OTP open data (CC-BY 4.0)",
+            "spatialCoverage": {
+              "@type": "Place",
+              "name": "Greater Bangkok, Thailand"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Shown until React replaces it, and all a reader without JavaScript gets. -->
+      <main
+        style="
+          box-sizing: border-box;
+          min-height: 100%;
+          padding: 3rem 1.5rem;
+          background: #0f172a;
+          color: #cbd5e1;
+          font: 16px/1.6 system-ui, sans-serif;
+        "
+      >
+        <h1 style="margin: 0 0 0.5rem; color: #fff; font-size: 1.5rem">
+          Greater Bangkok Metro Mini 3D
+        </h1>
+        <p>
+          An interactive 3D map of Bangkok's BTS, MRT, SRT and Airport Rail Link. Trains are placed by
+          the published timetable, not by live tracking.
+        </p>
+        <p lang="th">
+          แผนที่ 3 มิติของรถไฟฟ้าบีทีเอส เอ็มอาร์ที รถไฟชานเมืองสายสีแดง และแอร์พอร์ต เรล ลิงก์
+          ขบวนรถแสดงตามตารางเวลาที่เผยแพร่ ไม่ใช่ตำแหน่งจริงแบบเรียลไทม์
+        </p>
+        <noscript>
+          <p>This map needs JavaScript. Turn it on in your browser and reload the page.</p>
+          <p lang="th">แผนที่นี้ต้องใช้ JavaScript โปรดเปิดใช้งานในเบราว์เซอร์แล้วโหลดหน้าใหม่</p>
+        </noscript>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

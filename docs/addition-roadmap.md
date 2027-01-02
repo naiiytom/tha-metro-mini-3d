@@ -295,6 +295,7 @@ Concrete, already-scoped work that fell out of MVP 6. Constraints below were est
   - `tools/support.test.mjs`: Decodes `public/promptpay-qr.svg` to verify it matches `SUPPORT.promptPayId`, asserts static mode without baked-in amount, confirms bank account is not in the QR, and enforces HTTPS for external links.
 
 ### 26. SEO, Structured Data & Web App Manifest Suite
+- **Partly delivered 2027-01-02 (#101):** manifest, icons, share-preview tags, canonical URL, `robots.txt`, `WebApplication`/`Dataset` JSON-LD and the no-JavaScript fallback, checked by `tools/seo.test.mjs`. Not built: the FAQ schema, sitemap and hreflang set.
 - **Status / Reality Check (reconciled 2026-09-12):** No SEO suite, sitemap generator, or hreflang alternate tags exist in `main`. The nine-locale hreflang set (`en`, `th`, `zh`, `ja`, `ko`, `fr`, `de`, `ru`, `es`) and `public/sitemap.xml` live only on an unmerged fork branch, and its `?lang=` query approach conflicts with this project's no-URL-locales design constraint. The application's canonical multi-language delivery is roadmap item 7 (zero-dependency in-memory/localStorage switching for EN + TH). The entry below describes the fork's proposed design for future reference:
 - **Progressive Web App Manifest (`public/site.webmanifest`):**
   - Standalone display configuration (`display: "standalone"`, `orientation: "any"`, `background_color: "#0f172a"`, `theme_color: "#0f172a"`, categories: `travel`, `navigation`, `maps`, `utilities`).
