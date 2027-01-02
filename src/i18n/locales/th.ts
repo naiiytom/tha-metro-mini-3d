@@ -202,6 +202,13 @@ export const th: Record<TranslationKey, string> = {
   "about.versionLicense": "เวอร์ชัน 1.0.0 · สัญญาอนุญาต MIT",
   "about.githubRepo": "คลังข้อมูลบน GitHub",
 
+  // Startup error screen
+  "error.webglTitle": "เบราว์เซอร์นี้แสดงแผนที่ 3 มิติไม่ได้",
+  "error.webglBody": "แผนที่นี้ต้องใช้ WebGL 2 ลองใช้ Chrome, Edge, Firefox หรือ Safari เวอร์ชันล่าสุด และตรวจสอบว่าเปิดการเร่งด้วยฮาร์ดแวร์ไว้แล้ว",
+  "error.crashTitle": "เกิดข้อผิดพลาด",
+  "error.crashBody": "แผนที่หยุดทำงานเพราะข้อผิดพลาดที่ไม่คาดคิด การโหลดหน้าใหม่มักช่วยแก้ปัญหาได้",
+  "error.reload": "โหลดหน้าใหม่",
+
   // Disclosure Notes
   "notes.syntheticSchedule": "ตารางเวลาประมาณการ — รถไฟสายนี้ให้บริการต่อเนื่องแต่ไม่มีการเผยแพร่ตารางเวลาเดินรถอย่างเป็นทางการ",
   "notes.estimatedRunTimes": "เวลาเดินทางระหว่างสถานีเป็นค่าประมาณการ — เวลาออกจากสถานีต้นทางนำมาจากข้อมูลผู้ให้บริการจริง แต่ไม่มีการระบุระยะเวลาวิ่งระหว่างสถานี",

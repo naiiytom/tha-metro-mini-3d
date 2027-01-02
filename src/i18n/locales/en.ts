@@ -199,6 +199,13 @@ export const en = {
   "about.versionLicense": "Version 1.0.0 · MIT License",
   "about.githubRepo": "GitHub Repository",
 
+  // Startup error screen
+  "error.webglTitle": "This browser can't show the 3D map",
+  "error.webglBody": "The map needs WebGL 2. Try the latest version of Chrome, Edge, Firefox or Safari, and check that hardware acceleration is turned on.",
+  "error.crashTitle": "Something went wrong",
+  "error.crashBody": "The map stopped because of an unexpected error. Reloading the page usually fixes it.",
+  "error.reload": "Reload page",
+
   // Disclosure Notes
   "notes.syntheticSchedule": "Estimated timetable — this service runs continuously but publishes no schedule.",
   "notes.estimatedRunTimes": "Estimated travel times — departures are from the operator feed, but it publishes no running time between stations.",
