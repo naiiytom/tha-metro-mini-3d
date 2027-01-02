@@ -210,6 +210,7 @@ export const en = {
   "notes.syntheticSchedule": "Estimated timetable — this service runs continuously but publishes no schedule.",
   "notes.estimatedRunTimes": "Estimated travel times — departures are from the operator feed, but it publishes no running time between stations.",
   "notes.transferTimesEstimated": "Transfer times are a fixed estimate — the same allowance is used at every interchange, not a measured walking time.",
+  "notes.standInTimetable": "The published timetable doesn't cover today. Trains are running to the timetable for {date}.",
 
   // Units
   "units.km": "km",

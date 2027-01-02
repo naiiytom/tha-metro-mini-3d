@@ -18,6 +18,7 @@ import {
   type RoutePlan,
 } from "./protocol";
 import { bangkokFields } from "./bangkok";
+import { resolveServiceDate } from "./serviceDate";
 
 /**
  * Dedicated module worker running the wasm sim engine (ENGINE_CONTRACT.md §5).
@@ -51,13 +52,33 @@ const post = (msg: WorkerToMain, transfer: Transferable[] = []): void =>
     transfer,
   );
 
+// The last date looked up and the timetable date it runs on. Checking a date
+// costs an engine evaluation, so it happens once per day shown, not per tick.
+let lastDate = 0;
+let lastServiceDate = 0;
+let probe: Float32Array | null = null;
+
+/** `bangkokFields`, on the date whose timetable stands in for that day. */
+function scheduleFields(simEpochMs: number): { dateYyyymmdd: number; secOfDay: number } {
+  const { dateYyyymmdd, secOfDay } = bangkokFields(simEpochMs);
+  if (dateYyyymmdd !== lastDate && engine) {
+    const sim = engine;
+    const buffer = (probe ??= new Float32Array(FRAME_BYTES / 4));
+    lastServiceDate = resolveServiceDate(dateYyyymmdd, (date) =>
+      sim.evaluate(date, 12 * 3600, buffer),
+    );
+    lastDate = dateYyyymmdd;
+  }
+  return { dateYyyymmdd: lastServiceDate, secOfDay };
+}
+
 function tick(): void {
   if (!engine) return;
   const buffer = pool.pop();
   if (!buffer) return; // pool exhausted (main hasn't returned buffers) — skip tick
 
   const simEpochMs = clockEpochMs + (performance.now() - clockSetAt) * warp;
-  const { dateYyyymmdd, secOfDay } = bangkokFields(simEpochMs);
+  const { dateYyyymmdd, secOfDay } = scheduleFields(simEpochMs);
 
   const t0 = performance.now();
   const count = engine.evaluate(dateYyyymmdd, secOfDay, new Float32Array(buffer));
@@ -71,12 +92,12 @@ function runQuery(query: SimQuery): SimQueryResult {
   if (!engine) throw new Error("engine not ready");
   switch (query.kind) {
     case "runDetail": {
-      const { dateYyyymmdd, secOfDay } = bangkokFields(query.simEpochMs);
+      const { dateYyyymmdd, secOfDay } = scheduleFields(query.simEpochMs);
       const json = engine.run_detail_json(query.runIdx, dateYyyymmdd, secOfDay);
       return { kind: "runDetail", detail: JSON.parse(json) as RunDetail | null };
     }
     case "stationBoard": {
-      const { dateYyyymmdd, secOfDay } = bangkokFields(query.simEpochMs);
+      const { dateYyyymmdd, secOfDay } = scheduleFields(query.simEpochMs);
       const json = engine.station_board_json(
         query.routeIdx,
         query.stationIdx,
@@ -90,7 +111,7 @@ function runQuery(query: SimQuery): SimQueryResult {
       // Same bangkokFields() split every other time-taking query uses — which
       // is what makes the plan come off the SCRUBBED clock, not wall time,
       // with no new machinery.
-      const { dateYyyymmdd, secOfDay } = bangkokFields(query.simEpochMs);
+      const { dateYyyymmdd, secOfDay } = scheduleFields(query.simEpochMs);
       const json = engine.plan_route_json(
         query.fromRouteIdx,
         query.fromStationIdx,
@@ -105,7 +126,7 @@ function runQuery(query: SimQuery): SimQueryResult {
       return { kind: "routePlan", plan: JSON.parse(json) as RoutePlan | null };
     }
     case "planAlternatives": {
-      const { dateYyyymmdd, secOfDay } = bangkokFields(query.simEpochMs);
+      const { dateYyyymmdd, secOfDay } = scheduleFields(query.simEpochMs);
       const json = engine.plan_alternatives_json(
         query.fromRouteIdx,
         query.fromStationIdx,
@@ -129,6 +150,8 @@ async function handleInit(cache: ArrayBuffer): Promise<void> {
     await init(); // wasm URL resolves inside the pkg via import.meta.url
     engine = new Engine(new Uint8Array(cache));
     const raw = JSON.parse(engine.validation_json()) as ValidationSummaryRaw;
+    const today = bangkokFields(clockEpochMs).dateYyyymmdd;
+    const serviceDate = scheduleFields(clockEpochMs).dateYyyymmdd;
     const validation: ValidationSummary = {
       feedVersion: raw.feed_version,
       routes: raw.routes,
@@ -136,6 +159,7 @@ async function handleInit(cache: ArrayBuffer): Promise<void> {
       patterns: raw.patterns,
       runs: raw.runs,
       services: raw.services,
+      standInDate: serviceDate === today ? null : serviceDate,
     };
     for (let i = 0; i < POOL_SIZE; i++) pool.push(new ArrayBuffer(FRAME_BYTES));
     timer = setInterval(tick, tickMs);
