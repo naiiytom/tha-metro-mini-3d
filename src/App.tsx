@@ -12,6 +12,8 @@ export default function App() {
   const isMobile = useIsMobile();
   const uiHidden = useAppStore((s) => s.uiHidden);
   const primaryLang = useAppStore((s) => s.primaryLang);
+  // The side panel only reaches the bottom of the screen while a tab is open.
+  const panelOpen = useAppStore((s) => s.activeTab !== null);
 
   useEffect(() => {
     if (typeof document !== "undefined") {
@@ -42,7 +44,15 @@ export default function App() {
         <TrainInspector />
         <StationBoard />
         {!isMobile && !uiHidden && (
-          <div className="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center">
+          // Between `md:` and `xl:` a screen-centered clock would sit under the
+          // open side panel (w-88 + left-4 = 23rem), so center it in the map area
+          // to the panel's right instead. From `xl:` up there is room for both.
+          <div
+            data-testid="desktop-time-controls"
+            className={`pointer-events-none absolute inset-x-0 bottom-4 flex justify-center px-4 ${
+              panelOpen ? "md:pl-96 xl:pl-4" : ""
+            }`}
+          >
             <TimeControls />
           </div>
         )}

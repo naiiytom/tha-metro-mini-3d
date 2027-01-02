@@ -47,7 +47,7 @@ export function TimeControls() {
   return (
     <div
       data-testid="time-controls"
-      className="panel-glass pointer-events-auto w-full rounded-xl border px-4 py-3 shadow-xl shadow-ink/10 backdrop-blur-md md:w-[min(28rem,calc(100vw-2rem))]"
+      className="panel-glass pointer-events-auto w-full rounded-xl border px-4 py-3 shadow-xl shadow-ink/10 backdrop-blur-md md:max-w-md"
     >
       {engineStatus === "error" ? (
         <p className="max-w-xs text-xs text-danger-ink">
@@ -79,7 +79,7 @@ export function TimeControls() {
                 type="button"
                 disabled={engineStatus !== "ready"}
                 onClick={() => activeSimClient.current?.setWarp(w)}
-                className={`flex-1 rounded-md px-1 py-2.5 text-sm font-medium transition-colors disabled:opacity-40 md:px-2 md:py-1 md:text-xs ${
+                className={`min-h-11 flex-1 rounded-md px-1 py-2.5 text-sm font-medium transition-colors disabled:opacity-40 md:px-2 md:py-1 md:text-xs md:pointer-fine:min-h-0 ${
                   w === warp
                     ? "bg-sign text-sign-ink"
                     : "bg-surface-sunken text-ink-muted hover:bg-edge hover:text-ink"
@@ -92,7 +92,7 @@ export function TimeControls() {
               type="button"
               disabled={engineStatus !== "ready"}
               onClick={() => activeSimClient.current?.resetToNow()}
-              className="ml-1 rounded-md border-l border-edge px-2 py-2.5 text-sm font-medium text-ink-muted transition-colors hover:bg-edge hover:text-ink disabled:opacity-40 md:px-2 md:py-1 md:text-xs"
+              className="ml-1 min-h-11 rounded-md border-l border-edge px-2 py-2.5 text-sm font-medium text-ink-muted transition-colors hover:bg-edge hover:text-ink disabled:opacity-40 md:px-2 md:py-1 md:text-xs md:pointer-fine:min-h-0"
             >
               {t("time.now")}
             </button>
