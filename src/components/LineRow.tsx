@@ -26,7 +26,7 @@ export function LineRow({ line, routeIdx }: LineRowProps) {
         type="button"
         aria-pressed={visible}
         onClick={() => toggleRoute(routeIdx)}
-        className={`flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm transition-colors hover:bg-surface-sunken md:px-2 md:py-1.5 md:text-[13px] ${
+        className={`flex min-h-11 w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm transition-colors hover:bg-surface-sunken md:px-2 md:py-1.5 md:text-[13px] md:pointer-fine:min-h-0 ${
           visible ? "text-ink" : "text-ink-muted"
         }`}
       >

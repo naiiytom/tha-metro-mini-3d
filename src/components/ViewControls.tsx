@@ -101,7 +101,7 @@ export function ViewControls() {
       aria-pressed={on}
       onClick={() => set(!on)}
       title={hint}
-      className={`flex w-full items-center justify-between rounded-md px-3 py-2.5 text-left text-sm transition-colors hover:bg-surface-sunken md:px-1.5 md:py-1 md:text-xs ${
+      className={`flex min-h-11 w-full items-center justify-between rounded-md px-3 py-2.5 text-left text-sm transition-colors hover:bg-surface-sunken md:px-1.5 md:py-1 md:text-xs md:pointer-fine:min-h-0 ${
         on ? "text-ink" : "text-ink-subtle"
       }`}
     >
@@ -282,7 +282,7 @@ export function ViewControls() {
               data-theme-mode={mode}
               onClick={() => setThemeMode(mode)}
               title={themeHint[mode] ?? mode}
-              className={`flex-1 rounded px-2 py-1.5 text-sm capitalize transition-colors md:py-0.5 md:text-xs ${
+              className={`min-h-11 flex-1 rounded px-2 py-1.5 text-sm capitalize transition-colors md:py-0.5 md:text-xs md:pointer-fine:min-h-0 ${
                 themeMode === mode
                   ? "bg-surface text-ink shadow-sm"
                   : "text-ink-muted hover:text-ink"
@@ -304,7 +304,7 @@ export function ViewControls() {
               aria-checked={basemapStyle === s.key}
               data-basemap-style={s.key}
               onClick={() => setBasemapStyle(s.key)}
-              className={`flex-1 rounded px-2 py-1.5 text-sm transition-colors md:py-0.5 md:text-xs ${
+              className={`min-h-11 flex-1 rounded px-2 py-1.5 text-sm transition-colors md:py-0.5 md:text-xs md:pointer-fine:min-h-0 ${
                 basemapStyle === s.key
                   ? "bg-surface text-ink shadow-sm"
                   : "text-ink-muted hover:text-ink"
@@ -328,7 +328,7 @@ export function ViewControls() {
               data-testid={`train-scale-${s.scale}`}
               onClick={() => setTrainScale(s.scale)}
               title={trainScaleHint[s.scale] ?? s.hint}
-              className={`flex-1 rounded px-2 py-1.5 text-sm transition-colors md:py-0.5 md:text-xs ${
+              className={`min-h-11 flex-1 rounded px-2 py-1.5 text-sm transition-colors md:py-0.5 md:text-xs md:pointer-fine:min-h-0 ${
                 trainScale === s.scale
                   ? "bg-surface text-ink shadow-sm"
                   : "text-ink-muted hover:text-ink"
