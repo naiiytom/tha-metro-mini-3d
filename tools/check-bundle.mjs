@@ -5,10 +5,9 @@
  * Run after `npm run build`.
  *
  * This is NOT (necessarily) "what a first-time visitor's browser actually
- * downloads before interaction" — it would also include sourcemaps or
- * lazily-loaded chunks if either existed in the build (today's build has
- * neither: no `build.sourcemap`, no code-splitting, so the two happen to be
- * the same number right now). Summing the whole tree is deliberately
+ * downloads before interaction" — it also counts chunks that only load on
+ * demand (the glTF loader and the landmark models), and would count
+ * sourcemaps if the build emitted any. Summing the whole tree is deliberately
  * conservative — it can never produce a false PASS by excluding something
  * that ships — but call it what it measures rather than "initial payload",
  * which implies a narrower, load-time-specific claim this script doesn't
